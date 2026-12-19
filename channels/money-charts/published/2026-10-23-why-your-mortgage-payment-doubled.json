@@ -377,6 +377,16 @@
     "url": "https://youtu.be/egX_IW172OY",
     "minutes": 6.4,
     "seconds": 385.6,
-    "short_url": "https://youtube.com/shorts/hifYGWEqWXs"
+    "short_url": "https://youtube.com/shorts/hifYGWEqWXs",
+    "shorts": [
+      {
+        "date": "2026-12-19",
+        "scenes": [
+          1
+        ],
+        "title": "Monthly payment on the median new home",
+        "url": "https://youtube.com/shorts/c_MpKorXsbQ"
+      }
+    ]
   }
 }
