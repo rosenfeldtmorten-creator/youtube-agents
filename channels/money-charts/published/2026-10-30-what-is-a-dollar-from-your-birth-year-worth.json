@@ -623,6 +623,16 @@
     "url": "https://youtu.be/7Y8DjeXZZ3k",
     "minutes": 9.5,
     "seconds": 572.0,
-    "short_url": "https://youtube.com/shorts/3AsZnZWv0Zg"
+    "short_url": "https://youtube.com/shorts/3AsZnZWv0Zg",
+    "shorts": [
+      {
+        "date": "2026-12-26",
+        "scenes": [
+          1
+        ],
+        "title": "One dollar from each decade, in today's money",
+        "url": "https://youtube.com/shorts/pHPYCg5dAGw"
+      }
+    ]
   }
 }
