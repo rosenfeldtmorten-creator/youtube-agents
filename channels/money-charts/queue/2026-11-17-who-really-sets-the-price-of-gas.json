@@ -1,0 +1,608 @@
+{
+ "slug": "who-really-sets-the-price-of-gas",
+ "title": "Who Really Sets the Price of Gas? One Chart Explains It",
+ "description": "On Christmas Eve, AAA said the average gallon of gas was 50 cents dearer than a year ago, even after falling from more than four dollars in the summer.\n\nWe follow one driver through this year's spike, adjust 35 years of pump prices for inflation, and test a simple model of what really sets the number on the sign.",
+ "comment": "What is the most you have ever paid for a gallon of gas, and in which year?",
+ "tags": [
+  "gas prices",
+  "gasoline",
+  "oil prices",
+  "crude oil",
+  "inflation",
+  "AAA",
+  "fuel prices",
+  "economics explained",
+  "economics in charts",
+  "data visualization"
+ ],
+ "hashtags": [
+  "GasPrices",
+  "OilPrices",
+  "Economics",
+  "Inflation"
+ ],
+ "thumbnail_text": "OIL vs THE PUMP",
+ "experiment": {
+  "title": "curiosity-gap",
+  "thumbnail": "chart",
+  "story": "mystery"
+ },
+ "thumbnail_scene": 11,
+ "method": "Prices in today's dollars use the consumer price index. The model fits a straight line through yearly averages of the US regular gas price and the WTI crude oil price since 1991. A fill-up is the average price times a fifteen-gallon tank.",
+ "references": [
+  {
+   "source": "AAA",
+   "date": "2026-12-24",
+   "says": "The national average this Christmas Eve is $3.35, 50 cents higher than last year; the 2026 yearly average so far is $3.84, behind only 2022 at $3.96",
+   "url": "https://newsroom.aaa.com/2026/12/holiday-gas-prices-50-cents-higher-than-last-year/"
+  },
+  {
+   "source": "Yahoo Finance",
+   "date": "2026-12-24",
+   "says": "Gas prices fell below $4 in November and stand at $3.35 a gallon at Christmas",
+   "url": "https://finance.yahoo.com/energy/articles/gas-prices-falling-holidays-higher-213240066.html"
+  },
+  {
+   "source": "Daily Caller",
+   "date": "2026-12-25",
+   "says": "The national average stood at $2.85 on the same day in 2025; Iran's IRGC Navy claimed two more tankers hit mines in the Strait of Hormuz, which US Central Command disputed",
+   "url": "https://dailycaller.com/2026/12/25/gas-prices-falling-christmas-iran-tanker-attacks-strait-of-hormuz-aaa/"
+  }
+ ],
+ "data": {
+  "gas": {
+   "source": "fred",
+   "id": "GASREGW",
+   "label": "Regular gas, dollars a gallon",
+   "unit": "dollars",
+   "short_source": "FRED (US Energy Information Administration)"
+  },
+  "gas_real": {
+   "source": "fred",
+   "id": "GASREGW",
+   "label": "Regular gas in today's dollars",
+   "unit": "dollars",
+   "in_todays_dollars": "cpi",
+   "short_source": "FRED (US Energy Information Administration), BLS"
+  },
+  "oil": {
+   "source": "fred",
+   "id": "DCOILWTICO",
+   "label": "Crude oil (WTI), dollars a barrel",
+   "unit": "dollars",
+   "short_source": "FRED (US Energy Information Administration)"
+  },
+  "cpi": {
+   "source": "fred",
+   "id": "CPIAUCSL",
+   "label": "Consumer prices",
+   "short_source": "FRED (BLS)"
+  },
+  "aaa": {
+   "source": "inline",
+   "points": [
+    [
+     "2026-12-24",
+     3.35
+    ]
+   ],
+   "label": "AAA national average (news)",
+   "unit": "dollars",
+   "short_source": "AAA",
+   "citation": "AAA (24 Dec 2026): The national average this Christmas Eve is $3.35, 50 cents higher than last year."
+  },
+  "aaa_ly": {
+   "source": "inline",
+   "points": [
+    [
+     "2025-12-24",
+     2.85
+    ]
+   ],
+   "label": "AAA national average a year earlier (news)",
+   "unit": "dollars",
+   "short_source": "AAA via Daily Caller",
+   "citation": "Daily Caller (25 Dec 2026): The national average stood at $2.85 on the same day in 2025, AAA data showed."
+  },
+  "aaa_year": {
+   "source": "inline",
+   "points": [
+    [
+     "2026-12-24",
+     3.84
+    ]
+   ],
+   "label": "AAA 2026 yearly average (news)",
+   "unit": "dollars",
+   "short_source": "AAA",
+   "citation": "AAA (24 Dec 2026): So far, the 2026 yearly average is $3.84, 12 cents away from the highest year on record, which was 2022 at $3.96."
+  },
+  "aaa_2022": {
+   "source": "inline",
+   "points": [
+    [
+     "2022-12-31",
+     3.96
+    ]
+   ],
+   "label": "AAA 2022 yearly average (news)",
+   "unit": "dollars",
+   "short_source": "AAA",
+   "citation": "AAA (24 Dec 2026): the highest year on record was 2022 at $3.96."
+  }
+ },
+ "claims": [
+  {
+   "says": "Gas is cheaper now than in May",
+   "check": "latest(gas) < highest(gas, \"2026-05\", \"2026-05-31\")"
+  },
+  {
+   "says": "Crude has been climbing again this month",
+   "check": "latest(oil) > lowest(oil, \"2026-12\", \"latest\")"
+  },
+  {
+   "says": "AAA: higher than a year ago (news)",
+   "check": "latest(aaa) > latest(aaa_ly)"
+  },
+  {
+   "says": "Summer gas was above four dollars",
+   "check": "highest(gas, \"2026-06\", \"2026-08-31\") > 4"
+  },
+  {
+   "says": "2022 was the dearer year (news)",
+   "check": "latest(aaa_2022) > latest(aaa_year)"
+  },
+  {
+   "says": "The spring peak cost more than January",
+   "check": "highest(gas, \"2026\", \"latest\") > value(gas, \"2026-01-05\")"
+  },
+  {
+   "says": "The spring peak was in spring",
+   "check": "highest(gas, \"2026-03\", \"2026-06-30\") >= highest(gas, \"2026\", \"latest\")"
+  },
+  {
+   "says": "Prices barely moved in the 1990s, around a dollar",
+   "check": "0.8 < lowest(gas, \"1990-08\", \"1999-12-31\") < highest(gas, \"1991\", \"1999-12-31\") < 1.6"
+  },
+  {
+   "says": "June 2022 was the all-time record",
+   "check": "2022 <= year_of_highest(gas, \"1990\", \"latest\") <= 2022"
+  },
+  {
+   "says": "Crashes in 2009, 2015 and 2020",
+   "check": "lowest(gas, \"2008-12\", \"2009-03\") < highest(gas, \"2008\", \"2008-12-31\") / 2"
+  },
+  {
+   "says": "2015 fall",
+   "check": "lowest(gas, \"2015\", \"2016-03\") < highest(gas, \"2014\", \"2014-12-31\") * 0.7"
+  },
+  {
+   "says": "2020 fall",
+   "check": "lowest(gas, \"2020-03\", \"2020-06\") < value(gas, \"2020-01\") * 0.85"
+  },
+  {
+   "says": "The real record is 2008",
+   "check": "2008 <= year_of_highest(gas_real, \"1990\", \"latest\") <= 2008"
+  },
+  {
+   "says": "This week's real price is in the middle of history",
+   "check": "lowest(gas_real, \"1990\", \"latest\") * 1.4 < latest(gas_real) < highest(gas_real, \"1990\", \"latest\") * 0.7"
+  },
+  {
+   "says": "Crude rose more than gas by May",
+   "check": "pct_change(oil, \"2026-01-02\", \"2026-05-04\") > pct_change(gas, \"2026-01-02\", \"2026-05-04\") > 0"
+  },
+  {
+   "says": "Crude has fallen since spring",
+   "check": "latest(oil) < highest(oil, \"2026-03\", \"latest\")"
+  },
+  {
+   "says": "Gas has fallen since spring",
+   "check": "latest(gas) < highest(gas, \"2026-03\", \"latest\")"
+  },
+  {
+   "says": "Almost a straight line",
+   "check": "correlation(oil, gas, \"1991\", \"latest\") > 0.9"
+  },
+  {
+   "says": "The line explains most of the ups and downs",
+   "check": "r_squared(oil, gas, \"1991\", \"latest\") > 0.85"
+  },
+  {
+   "says": "Slope is roughly a quarter per ten dollars",
+   "check": "0.2 < slope(oil, gas, \"1991\", \"latest\") * 10 < 0.4"
+  },
+  {
+   "says": "Crude passed 140 dollars in 2008",
+   "check": "highest(oil, \"2008\", \"2008-12-31\") > 140"
+  },
+  {
+   "says": "Crude jumped above 120 dollars in 2022",
+   "check": "highest(oil, \"2022\", \"2022-12-31\") > 120"
+  },
+  {
+   "says": "The 2022 peak was in June",
+   "check": "highest(gas, \"2022-06\", \"2022-06-30\") >= highest(gas, \"2022\", \"2022-12-31\")"
+  },
+  {
+   "says": "Gas kept climbing into May after March",
+   "check": "highest(gas, \"2026-05\", \"2026-05-31\") > highest(gas, \"2026-03\", \"2026-03-31\")"
+  },
+  {
+   "says": "Gas kept drifting down this month",
+   "check": "latest(gas) < value(gas, \"2026-12-15\")"
+  },
+  {
+   "says": "Crude jumped in March",
+   "check": "highest(oil, \"2026-03\", \"2026-03-31\") > value(oil, \"2026-02\") * 1.2"
+  },
+  {
+   "says": "Crude fell in the autumn",
+   "check": "latest(oil) < highest(oil, \"2026-09\", \"2026-10-31\")"
+  },
+  {
+   "says": "Gas fell in the autumn",
+   "check": "latest(gas) < highest(gas, \"2026-09\", \"2026-10-31\")"
+  },
+  {
+   "says": "Crude is dearer than a year ago",
+   "check": "latest(oil) > value(oil, \"2025-12\")"
+  },
+  {
+   "says": "Gas is dearer than a year ago",
+   "check": "latest(gas) > value(gas, \"2025-12\")"
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "In May, a gallon of regular gas cost about {{ highest(gas, \"2026-05\", \"2026-05-31\") | usd_cents }}. This week it is down to {{ latest(gas) | usd_cents }}. But crude oil, the thing gas is made from, has been climbing again this month. So is the price at the pump just random, or is somebody pulling the strings? One simple chart answers it, and the answer is stranger than either.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "gas"
+    ],
+    "from": "2025-06",
+    "y_format": "usd",
+    "title": "A year of gas prices",
+    "subtitle": "Regular gasoline, US average, dollars a gallon, weekly",
+    "annotations": [
+     {
+      "date": "2026-05",
+      "text": "Spring spike"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "On Christmas Eve, the motoring group AAA said the national average was {{ latest(aaa) | usd_cents }} a gallon. That is cheaper than the summer, when it was above four dollars, but about {{ (latest(aaa) - latest(aaa_ly)) * 100 | num }} cents more than a year ago. And the same week, Iran claimed that more oil tankers had hit mines in the Strait of Hormuz, a claim the US military disputed.",
+   "chart": {
+    "type": "headlines",
+    "chapter": "What just happened",
+    "headlines": [
+     {
+      "source": "AAA",
+      "date": "2026-12-24",
+      "text": "Holiday Gas Prices 50 Cents Higher Than Last Year"
+     },
+     {
+      "source": "Yahoo Finance",
+      "date": "2026-12-24",
+      "text": "Gas prices falling for the holidays but are higher than last year"
+     },
+     {
+      "source": "Daily Caller",
+      "date": "2026-12-25",
+      "text": "Drivers Catch Christmas Break On Gas Prices Even As Iran Claims New Tanker Hits"
+     }
+    ],
+    "photo": "gas station prices sign"
+   }
+  },
+  {
+   "narration": "AAA also said this year's average so far is {{ latest(aaa_year) | usd_cents }} a gallon. The most expensive year on its records is 2022, at {{ latest(aaa_2022) | usd_cents }}. So 2026 has been one of the dearest years for drivers ever, even if Christmas brought some relief.",
+   "chart": {
+    "type": "card",
+    "title": "One of the most expensive years on record",
+    "label": "WHAT JUST HAPPENED",
+    "photo": [
+     {
+      "query": "gas station pump nozzle",
+      "after": 2015
+     },
+     {
+      "query": "filling station United States",
+      "after": 2015
+     }
+    ],
+    "video": [
+     "gas station pump",
+     "refueling car"
+    ]
+   }
+  },
+  {
+   "narration": "Gas prices feel like the weather. They change every week, nobody asks your opinion, and everyone has a theory. The oil companies are gouging us. The government is to blame. The station on the corner is greedy. Some of those may be true some of the time. But if any of them were the main reason, the price would not move the way it does. So today we follow one ordinary driver through this year, then go back thirty-five years, and test a simple model of what really sets the number on the sign.",
+   "chart": {
+    "type": "card",
+    "title": "Who really sets the price of gas?",
+    "label": "GAS, IN NUMBERS",
+    "chapter": "The question",
+    "photo": [
+     {
+      "query": "gas station at night",
+      "after": 2012
+     },
+     {
+      "query": "petrol station canopy",
+      "after": 2012
+     }
+    ],
+    "video": [
+     "gas station night",
+     "gas station"
+    ]
+   }
+  },
+  {
+   "narration": "Take a driver, an example built from the data, who fills a {{ 15 | num }} gallon tank once a week. In early January, a fill-up cost about {{ value(gas, \"2026-01-05\") * 15 | usd }}. At the worst week in the spring, about {{ highest(gas, \"2026\", \"latest\") * 15 | usd }}. Now it is about {{ latest(gas) * 15 | usd }}. Over a whole year at the spring peak, that driver would spend about {{ (highest(gas, \"2026\", \"latest\") - value(gas, \"2026-01-05\")) * 15 * 52 | usd }} more than at January's price. Same car, same commute, same tank. Nothing about the driver changed. So what did?",
+   "chart": {
+    "type": "bars",
+    "y_format": "usd",
+    "title": "The cost of one fill-up",
+    "subtitle": "A tank of regular gas at the US average price",
+    "chapter": "One driver's year",
+    "bars": [
+     {
+      "label": "Early January",
+      "value": "value(gas, \"2026-01-05\") * 15"
+     },
+     {
+      "label": "Spring peak",
+      "value": "highest(gas, \"2026\", \"latest\") * 15"
+     },
+     {
+      "label": "This week",
+      "value": "latest(gas) * 15"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "To see whether that was unusual, step back. Here is the average price since 1990. For the first decade it barely moved, around a dollar a gallon. Then came two great spikes. In the summer of 2008 it reached {{ highest(gas, \"2008\", \"2008-12-31\") | usd_cents }}. In June 2022 it hit the all-time record of {{ highest(gas, \"1990\", \"latest\") | usd_cents }}. In between, it crashed more than once, in 2009, in 2015 and in the pandemic spring of 2020.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "gas"
+    ],
+    "from": "1990-08",
+    "y_format": "usd",
+    "yearly": false,
+    "title": "Thirty-five years at the pump",
+    "subtitle": "Regular gasoline, US average, dollars a gallon",
+    "chapter": "Thirty-five years",
+    "annotations": [
+     {
+      "date": "2008-07",
+      "text": "2008 spike"
+     },
+     {
+      "date": "2022-06",
+      "text": "Record high"
+     },
+     {
+      "date": "2020-04",
+      "text": "Pandemic low"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "But a dollar in 1990 bought far more than a dollar today, so those old prices look cheaper than they were. Here is the same line in today's money. Now the record is not 2022. It is the summer of {{ year_of_highest(gas_real, \"1990\", \"latest\") | year }}, at about {{ highest(gas_real, \"1990\", \"latest\") | usd_cents }} a gallon in today's dollars. And the cheapest gas of the whole period was in {{ year_of_lowest(gas_real, \"1990\", \"latest\") | year }}, at about {{ lowest(gas_real, \"1990\", \"latest\") | usd_cents }}. By that measure, this week's price is right in the middle of history. But that's still not who sets it.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "gas_real",
+     "gas"
+    ],
+    "from": "1990-08",
+    "y_format": "usd",
+    "labels": {
+     "gas_real": "In today's dollars",
+     "gas": "Price at the time"
+    },
+    "title": "Gas prices, adjusted for inflation",
+    "subtitle": "Regular gasoline, dollars a gallon",
+    "chapter": "In today's money",
+    "annotations": [
+     {
+      "date": "2008-06",
+      "text": "Real record"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "So what made those two peaks? Put them side by side in today's money. In 2008, the world economy was booming right up to the financial crisis, and crude oil briefly passed {{ highest(oil, \"2008\", \"2008-12-31\") | usd }} a barrel. The peak week for gas that year cost about {{ highest(gas_real, \"2008\", \"2008-12-31\") | usd_cents }} a gallon in today's dollars. In 2022, Russia invaded Ukraine, and crude jumped above {{ highest(oil, \"2022\", \"2022-12-31\") | usd }}. The peak that June was about {{ highest(gas_real, \"2022\", \"2022-12-31\") | usd_cents }} in today's money. This week, it is {{ latest(gas_real) | usd_cents }}. Notice what both stories have in common. Neither starts at a gas station. Both start with crude oil.",
+   "chart": {
+    "type": "bars",
+    "y_format": "usd",
+    "title": "Three prices, in today's money",
+    "subtitle": "Regular gas, dollars a gallon, adjusted for inflation",
+    "bars": [
+     {
+      "label": "Peak week 2008",
+      "value": "highest(gas_real, \"2008\", \"2008-12-31\")"
+     },
+     {
+      "label": "Peak week 2022",
+      "value": "highest(gas_real, \"2022\", \"2022-12-31\")"
+     },
+     {
+      "label": "This week",
+      "value": "latest(gas_real)"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Gas starts as crude oil. Refineries like this one heat it and split it into gasoline, diesel and jet fuel. Crude is traded around the world, so its price is set far from your local station.",
+   "chart": {
+    "type": "photo",
+    "query": "oil refinery United States",
+    "caption": "An oil refinery: where crude becomes gasoline",
+    "video": [
+     "oil refinery",
+     "oil refinery night"
+    ]
+   }
+  },
+  {
+   "narration": "So here is this year again, with crude oil added. Both lines start at one hundred in January, so we can compare the moves. By May, crude was up {{ pct_change(oil, \"2026-01-02\", \"2026-05-04\") | pct }}. Gas was up {{ pct_change(gas, \"2026-01-02\", \"2026-05-04\") | pct }}. Since then they have fallen together. Gas is only partly crude. The rest is refining, transport, taxes and the station's margin, and those barely change week to week. So gas moves by a smaller share than oil. But look how closely the two lines dance.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "oil",
+     "gas"
+    ],
+    "from": "2026-01",
+    "index": "2026-01",
+    "y_format": "index",
+    "labels": {
+     "oil": "Crude oil",
+     "gas": "Regular gas"
+    },
+    "title": "Crude oil and gas this year",
+    "subtitle": "Both set to 100 in January 2026",
+    "chapter": "Follow the oil",
+    "annotations": [
+     {
+      "date": "2026-05",
+      "text": "Spring peak"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Now the model. Each dot is one year since 1991: the average price of a barrel of crude across the bottom, the average price of a gallon of gas up the side. The dots sit almost exactly on a straight line. On a scale where one hundred is a perfect match, the correlation is {{ correlation(oil, gas, \"1991\", \"latest\") * 100 | num }}. The line explains about {{ r_squared(oil, gas, \"1991\", \"latest\") | pct }} of the ups and downs in gas prices from year to year. And its slope says that every {{ 10 | usd }} on a barrel of crude has come with about {{ slope(oil, gas, \"1991\", \"latest\") * 10 * 100 | num }} cents more on a gallon of gas.",
+   "chart": {
+    "type": "scatter",
+    "x": "oil",
+    "y": "gas",
+    "from": "1991",
+    "fit": "linear",
+    "x_format": "usd",
+    "y_format": "usd",
+    "x_label": "Crude oil, dollars a barrel",
+    "y_label": "Regular gas, dollars a gallon",
+    "title": "Crude oil and gas prices, year by year",
+    "subtitle": "Yearly averages since 1991, with a fitted straight line",
+    "chapter": "The model"
+   }
+  },
+  {
+   "narration": "Why so tight? A barrel holds forty-two gallons, so a ten dollar rise in a barrel works out at roughly a quarter more per gallon before anything else is added. Station owners compete street by street, and margins are thin. When crude jumps, they pass it on fast. When crude falls, the price drifts down more slowly. Economists call that rockets and feathers: prices go up like a rocket and come down like a feather. You can see the lag this year. Crude jumped in March, and gas kept climbing for weeks after, into May. And this month, crude turned up again from its low in the middle of December, while gas has kept drifting down. That lag is the one place where stations really do have a little room.",
+   "chart": {
+    "type": "card",
+    "title": "Rockets and feathers",
+    "label": "WHY SO TIGHT",
+    "photo": [
+     {
+      "query": "oil tanker ship at sea",
+      "after": 2010
+     },
+     {
+      "query": "crude oil tanker",
+      "after": 2010
+     }
+    ],
+    "video": [
+     "oil tanker ship",
+     "cargo ship ocean"
+    ]
+   }
+  },
+  {
+   "narration": "So who sets the price of gas? Mostly, the world price of crude oil, with a short lag. Not your local station, and not a single company. This year's spring spike and the autumn fall both followed crude. So the theories about greedy stations and secret deals miss the main thing. Those may nudge the price at times, but crude is what moves it by dollars. That is also why gas is still dearer than a year ago: crude is now around {{ latest(oil) | usd }} a barrel, against about {{ value(oil, \"2025-12\") | usd }} a year earlier. If crude keeps climbing, the model says the relief at the pump will not last.",
+   "chart": {
+    "type": "card",
+    "title": "Crude oil sets most of the price",
+    "label": "THE ANSWER",
+    "chapter": "The answer",
+    "photo": [
+     {
+      "query": "oil pump jack field",
+      "after": 2010
+     },
+     {
+      "query": "oil well pumpjack",
+      "after": 2010
+     }
+    ],
+    "video": [
+     "oil pump jack",
+     "oil field"
+    ]
+   }
+  },
+  {
+   "narration": "Here is my take. For a household, gas is less a price you can control than a weather report from the world oil market. The useful question is not which station is cheapest this week, but how exposed your budget is to the next spike. What would change my mind is if pump prices stopped following crude, for example if refineries ran short or taxes changed, but in thirty-five years of data that has rarely lasted. And if you remember one number from this video, make it the slope: every {{ 10 | usd }} on a barrel of crude has meant about {{ slope(oil, gas, \"1991\", \"latest\") * 10 * 100 | num }} cents at the pump.",
+   "chart": {
+    "type": "card",
+    "title": "Gas is the world oil market's weather report",
+    "label": "MY TAKE",
+    "chapter": "My take",
+    "photo": [
+     {
+      "query": "car driving highway",
+      "after": 2015
+     },
+     {
+      "query": "highway traffic United States",
+      "after": 2015
+     }
+    ],
+    "video": [
+     "highway driving",
+     "car driving road"
+    ]
+   }
+  }
+ ],
+ "short": {
+  "title": "Gas and crude oil move almost in lockstep",
+  "scenes": [
+   11
+  ],
+  "style": "curiosity-gap"
+ },
+ "shorts": [
+  {
+   "title": "The most expensive gas ever wasn't in 2022",
+   "scenes": [
+    7
+   ],
+   "style": "myth-buster"
+  },
+  {
+   "title": "What one tank of gas cost this year, week by week",
+   "scenes": [
+    5
+   ],
+   "style": "you-question"
+  },
+  {
+   "title": "Crude oil jumped this spring. Here's what gas did",
+   "scenes": [
+    10
+   ],
+   "style": "curiosity-gap"
+  },
+  {
+   "title": "Thirty-five years of gas prices in one chart",
+   "scenes": [
+    6
+   ],
+   "style": "then-vs-now"
+  }
+ ]
+}
