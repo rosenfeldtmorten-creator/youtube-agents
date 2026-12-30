@@ -696,6 +696,16 @@
     "url": "https://youtu.be/B5c77e1rLdg",
     "minutes": 9.8,
     "seconds": 585.7,
-    "short_url": "https://youtube.com/shorts/GgzfTlJ4rkc"
+    "short_url": "https://youtube.com/shorts/GgzfTlJ4rkc",
+    "shorts": [
+      {
+        "date": "2026-12-30",
+        "scenes": [
+          12
+        ],
+        "title": "How long does it take to save a down payment now?",
+        "url": "https://youtube.com/shorts/K0YQoMjW_Xk"
+      }
+    ]
   }
 }
