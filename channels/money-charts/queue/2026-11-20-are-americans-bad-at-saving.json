@@ -1,0 +1,530 @@
+{
+ "slug": "are-americans-bad-at-saving",
+ "title": "Are You Really Worse at Saving Than Your Parents Were?",
+ "description": "On the twenty-third of December, the Bureau of Economic Analysis said Americans saved 4.2 percent of their income after taxes in November, as spending grew faster than pay.\n\nWe follow one household through six decades of saving rates, fit a trend through the long slide, and ask the question most charts skip: saving less of what?",
+ "comment": "Roughly what share of your take-home pay do you manage to save in a typical month?",
+ "tags": [
+  "saving rate",
+  "personal saving",
+  "savings",
+  "household finances",
+  "BEA",
+  "pandemic savings",
+  "economics explained",
+  "economics in charts",
+  "data visualization",
+  "money"
+ ],
+ "hashtags": [
+  "Savings",
+  "PersonalFinance",
+  "Economics",
+  "Money"
+ ],
+ "thumbnail_text": "YOUR PARENTS SAVED MORE?",
+ "thumbnail_badge": "{{ value(sav, \"1975-05\") / latest(sav) | times_short }}",
+ "experiment": {
+  "title": "you-question",
+  "thumbnail": "badge",
+  "story": "one-person"
+ },
+ "method": "The saving rate is the BEA's personal saving as a share of income after taxes. Total saving in real dollars is the saving rate times real disposable personal income. The trend is a straight line through yearly averages from 1975 to 2019, leaving out the pandemic.",
+ "references": [
+  {
+   "source": "BEA",
+   "date": "2026-12-23",
+   "says": "In November, disposable personal income rose 0.3 percent, spending rose 0.4 percent, and the personal saving rate was 4.2 percent",
+   "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+  },
+  {
+   "source": "US Asset Wire",
+   "date": "2026-12-23",
+   "says": "Personal saving was $1.04 trillion, and the personal saving rate was 4.2 percent",
+   "url": "https://usassetwire.com/article/bea-personal-income-outlays-november-2026"
+  },
+  {
+   "source": "The Cryptonomist",
+   "date": "2026-12-23",
+   "says": "US personal income rose 0.3% in November 2026, while consumer spending increased 0.4%",
+   "url": "https://en.cryptonomist.ch/2026/12/23/us-personal-income-november-2026/"
+  }
+ ],
+ "data": {
+  "sav": {
+   "source": "fred",
+   "id": "PSAVERT",
+   "label": "Personal saving rate (%)",
+   "unit": "percent",
+   "short_source": "FRED (US Bureau of Economic Analysis)"
+  },
+  "inc": {
+   "source": "fred",
+   "id": "DSPIC96",
+   "label": "Real disposable income, billions of 2017 dollars",
+   "unit": "dollars",
+   "short_source": "FRED (US Bureau of Economic Analysis)"
+  },
+  "news_pce": {
+   "source": "inline",
+   "points": [
+    [
+     "2026-11-01",
+     0.4
+    ]
+   ],
+   "label": "Spending growth in November (news)",
+   "unit": "percent",
+   "short_source": "BEA",
+   "citation": "BEA (23 Dec 2026): personal consumption expenditures (PCE) increased $89.2 billion (0.4 percent) in November"
+  },
+  "news_dpi": {
+   "source": "inline",
+   "points": [
+    [
+     "2026-11-01",
+     0.3
+    ]
+   ],
+   "label": "After-tax income growth in November (news)",
+   "unit": "percent",
+   "short_source": "BEA",
+   "citation": "BEA (23 Dec 2026): Disposable personal income (DPI) increased $85.6 billion (0.3 percent)"
+  },
+  "news_saved": {
+   "source": "inline",
+   "points": [
+    [
+     "2026-11-01",
+     1.04
+    ]
+   ],
+   "label": "Personal saving, trillions of dollars a year (news)",
+   "unit": "dollars",
+   "short_source": "BEA",
+   "citation": "BEA (23 Dec 2026): Personal saving was $1.04 trillion, and the personal saving rate was 4.2 percent"
+  }
+ },
+ "claims": [
+  {
+   "says": "Saved less now than in 1975",
+   "check": "latest(sav) < value(sav, \"1975-05\")"
+  },
+  {
+   "says": "Real take-home pay several times bigger",
+   "check": "ratio(inc, \"1975-05\", \"latest\") > 3"
+  },
+  {
+   "says": "Spending rose faster than income (news)",
+   "check": "latest(news_pce) > latest(news_dpi)"
+  },
+  {
+   "says": "News saving rate matches the data",
+   "check": "4.15 < latest(sav) < 4.25"
+  },
+  {
+   "says": "Usually above ten percent in the 60s and 70s",
+   "check": "lowest(sav, \"1960\", \"1979-12\") > 7"
+  },
+  {
+   "says": "1975 was the pre-pandemic high",
+   "check": "1975 <= year_of_highest(sav, \"1959\", \"2019-12\") <= 1975"
+  },
+  {
+   "says": "2005 was the record low",
+   "check": "2005 <= year_of_lowest(sav, \"1959\", \"latest\") <= 2005"
+  },
+  {
+   "says": "Climbed back after the crisis",
+   "check": "highest(sav, \"2009\", \"2019-12\") > value(sav, \"2007-12\") + 3"
+  },
+  {
+   "says": "April 2020 was the record",
+   "check": "value(sav, \"2020-04\") >= highest(sav, \"1959\", \"latest\")"
+  },
+  {
+   "says": "Second spike in March 2021",
+   "check": "value(sav, \"2021-03\") > value(sav, \"2021-02\") + 5"
+  },
+  {
+   "says": "Down to pre-2008 lows by June 2022",
+   "check": "value(sav, \"2022-06\") <= value(sav, \"2008-04\")"
+  },
+  {
+   "says": "Recovered to around six or seven in 2023-24",
+   "check": "6 < highest(sav, \"2023\", \"2024-12-31\") < 8"
+  },
+  {
+   "says": "Sliding again this year",
+   "check": "latest(sav) < highest(sav, \"2026\", \"latest\") - 1"
+  },
+  {
+   "says": "January was this year's high",
+   "check": "value(sav, \"2026-01\") >= highest(sav, \"2026\", \"latest\")"
+  },
+  {
+   "says": "The trend falls",
+   "check": "trend_per_year(sav, \"1975\", \"2019-12\") < -0.1"
+  },
+  {
+   "says": "Take-home pay grew a lot since 1959",
+   "check": "ratio(inc, \"1959-01\", \"latest\") > 5"
+  },
+  {
+   "says": "Real saving now a little below 1975",
+   "check": "latest(sav) * latest(inc) < value(sav, \"1975-05\") * value(inc, \"1975-05\")"
+  },
+  {
+   "says": "Almost as much as 1975",
+   "check": "latest(sav) * latest(inc) > 0.85 * value(sav, \"1975-05\") * value(inc, \"1975-05\")"
+  },
+  {
+   "says": "2005 real saving far lower",
+   "check": "value(sav, \"2005-07\") * value(inc, \"2005-07\") < 0.3 * value(sav, \"1975-05\") * value(inc, \"1975-05\")"
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "In May 1975, Americans saved {{ value(sav, \"1975-05\") | num }} cents of every dollar they took home. This November, they saved {{ latest(sav) | num }} cents. And yet, after inflation, the country's take-home pay is {{ ratio(inc, \"1975-05\", \"latest\") | times }} as big as it was then. So are we just worse at saving than our parents? The answer is not the one most people give.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "sav"
+    ],
+    "from": "1959-01",
+    "y_format": "num",
+    "title": "How much of their pay Americans save",
+    "subtitle": "Personal saving rate, percent of income after taxes",
+    "annotations": [
+     {
+      "date": "1975-05",
+      "text": "1975 high"
+     },
+     {
+      "date": "2020-04",
+      "text": "Pandemic spike"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Just before Christmas, on the twenty-third of December, the Bureau of Economic Analysis published its monthly report on what Americans earn and spend. Income after taxes rose {{ latest(news_dpi) | num }} percent in November. Spending rose faster, {{ latest(news_pce) | num }} percent. And the saving rate stayed low, at {{ latest(sav) | num }} percent.",
+   "chart": {
+    "type": "headlines",
+    "chapter": "What just happened",
+    "headlines": [
+     {
+      "source": "BEA",
+      "date": "2026-12-23",
+      "text": "Personal Income and Outlays, November 2026"
+     },
+     {
+      "source": "US Asset Wire",
+      "date": "2026-12-23",
+      "text": "Personal Income Rose 0.3% in November as PCE Prices Increased 3.8% From a Year Earlier"
+     },
+     {
+      "source": "The Cryptonomist",
+      "date": "2026-12-23",
+      "text": "US personal income in November 2026 grew 0.3%, down from October's 0.8%"
+     }
+    ],
+    "photo": "shopping mall Christmas shoppers"
+   }
+  },
+  {
+   "narration": "Added up across the whole country, Americans saved about {{ latest(news_saved) * 1000 | num }} billion dollars a year at that rate. That sounds like a lot. But spread across everyone's income, it is a thin cushion, and it has been thin for most of this century. When a family's car breaks down or a job ends, that cushion is what stands between a bad month and new debt. So it is worth asking whether the low number really means what most people think it means.",
+   "chart": {
+    "type": "card",
+    "title": "Spending is outpacing pay",
+    "label": "WHAT JUST HAPPENED",
+    "photo": [
+     {
+      "query": "shoppers with bags street",
+      "after": 2015
+     },
+     {
+      "query": "shopping mall United States",
+      "after": 2015
+     }
+    ],
+    "video": [
+     "shopping bags street",
+     "people shopping mall"
+    ]
+   }
+  },
+  {
+   "narration": "You have probably heard it many times. Americans are bad at saving. We buy too much, we borrow too much, we never put anything away. Your grandparents, the story goes, saved every spare cent, kept cash in a jar and never bought anything they could not pay for. It is a good story, and it makes us feel a little guilty. So let's test it with the government's own numbers. We will follow one household through six decades, look at what really happened to the saving rate, fit a simple trend through it, and then ask the question most charts skip: saving less of what, exactly?",
+   "chart": {
+    "type": "card",
+    "title": "Are Americans really bad at saving?",
+    "label": "SAVING, IN NUMBERS",
+    "chapter": "The question",
+    "photo": [
+     {
+      "query": "piggy bank coins",
+      "after": 2010
+     },
+     {
+      "query": "jar of coins savings",
+      "after": 2010
+     }
+    ],
+    "video": [
+     "piggy bank coins",
+     "counting money"
+    ]
+   }
+  },
+  {
+   "narration": "Take a household, an example built from the data, that takes home {{ 5000 | usd }} a month after taxes. Saving at the 1975 rate, it would put away about {{ 5000 * 12 * value(sav, \"1975-05\") / 100 | usd }} a year. At the low point in July 2005, about {{ 5000 * 12 * value(sav, \"2005-07\") / 100 | usd }}. In the pandemic spring of 2020, about {{ 5000 * 12 * value(sav, \"2020-04\") / 100 | usd }}. And at today's rate, about {{ 5000 * 12 * latest(sav) / 100 | usd }}. Same pay, very different cushions.",
+   "chart": {
+    "type": "bars",
+    "y_format": "usd",
+    "title": "A year's saving on the same pay",
+    "subtitle": "Saving on a take-home pay of five thousand dollars a month, at each saving rate",
+    "chapter": "One household",
+    "bars": [
+     {
+      "label": "May 1975",
+      "value": "5000 * 12 * value(sav, \"1975-05\") / 100"
+     },
+     {
+      "label": "July 2005",
+      "value": "5000 * 12 * value(sav, \"2005-07\") / 100"
+     },
+     {
+      "label": "April 2020",
+      "value": "5000 * 12 * value(sav, \"2020-04\") / 100"
+     },
+     {
+      "label": "Today",
+      "value": "5000 * 12 * latest(sav) / 100"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Here is the whole history. The saving rate is the share of income after taxes that households do not spend. In the 1960s and 1970s it never fell below {{ lowest(sav, \"1960\", \"1979-12\") | num }} percent. It peaked outside the pandemic in {{ year_of_highest(sav, \"1959\", \"2019-12\") | year }}. Then it slid, decade after decade, to a low of just {{ lowest(sav, \"1959\", \"latest\") | num }} percent in {{ year_of_lowest(sav, \"1959\", \"latest\") | year }}, the height of the housing boom. After the financial crisis it climbed back, and then came something nobody had ever seen.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "sav"
+    ],
+    "from": "1959-01",
+    "y_format": "num",
+    "title": "Sixty-five years of saving",
+    "subtitle": "Personal saving rate, percent of income after taxes",
+    "chapter": "Sixty-five years",
+    "annotations": [
+     {
+      "date": "1975-05",
+      "text": "1975 high"
+     },
+     {
+      "date": "2005-07",
+      "text": "Housing boom low"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "In April 2020, with shops shut and stimulus checks arriving, Americans saved {{ value(sav, \"2020-04\") | num }} percent of their income, the highest on record.",
+   "chart": {
+    "type": "photo",
+    "query": "empty street pandemic lockdown 2020",
+    "caption": "Spring 2020: nowhere to spend",
+    "after": 2020,
+    "video": [
+     "empty city street",
+     "empty street"
+    ]
+   }
+  },
+  {
+   "narration": "Here are the last few years up close. The record in April 2020. Another spike in March 2021, to {{ value(sav, \"2021-03\") | num }} percent, when the third round of checks went out. Then, as the economy reopened and prices jumped, households spent their extra savings fast. By June 2022 the rate was down to {{ value(sav, \"2022-06\") | num }} percent, as low as just before the 2008 crash. It recovered a little, peaking at {{ highest(sav, \"2023\", \"2024-12-31\") | num }} percent in 2023 and 2024. And this year it has been sliding again, from {{ highest(sav, \"2026\", \"latest\") | num }} percent in January to {{ latest(sav) | num }} now. But that is still not the strangest part.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "sav"
+    ],
+    "from": "2019-01",
+    "y_format": "num",
+    "title": "The pandemic savings boom, and the bust",
+    "subtitle": "Personal saving rate, percent of income after taxes",
+    "annotations": [
+     {
+      "date": "2020-04",
+      "text": "Record"
+     },
+     {
+      "date": "2021-03",
+      "text": "Third checks"
+     },
+     {
+      "date": "2022-06",
+      "text": "Back to lows"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Now the model. Leave out the pandemic, and draw the straight line that best fits the saving rate from 1975 to 2019. That line falls by about {{ -trend_per_year(sav, \"1975\", \"2019-12\") * 10 | num }} percentage points every ten years. It is a slow, steady slide, not a sudden collapse. Over the forty-five years the line covers, that adds up to about {{ -trend_per_year(sav, \"1975\", \"2019-12\") * 45 | num }} points. Whatever changed, it changed over a generation, through booms and recessions, under presidents of both parties. That points away from any single policy or any one crisis, and towards slow changes in how families live and borrow.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "sav"
+    ],
+    "from": "1975-01",
+    "to": "2019-12",
+    "y_format": "num",
+    "trend": "linear",
+    "title": "A long, slow slide",
+    "subtitle": "Personal saving rate, percent of income after taxes, with a straight-line trend",
+    "chapter": "The model"
+   }
+  },
+  {
+   "narration": "But a share is only half the story. A share of what? Here is the country's take-home pay, after taxes and after inflation, since 1959. It has grown almost every year. It is now {{ ratio(inc, \"1975-05\", \"latest\") | times }} as big as in May 1975. Part of that is more people, and part is higher pay. Either way, the pie got much bigger. And that matters, because a smaller slice of a bigger pie can still be a lot of pie. Think of it like a pizza that keeps growing. If your slice gets thinner while the pizza triples in size, you may still end up eating as much as before. So the real test is not the share. It is how much actually gets saved.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "inc"
+    ],
+    "from": "1959-01",
+    "y_format": "num",
+    "title": "America's take-home pay, after inflation",
+    "subtitle": "Real disposable personal income, billions of 2017 dollars a year",
+    "chapter": "A share of what?"
+   }
+  },
+  {
+   "narration": "So multiply the two. In May 1975, households saved about {{ value(sav, \"1975-05\") * value(inc, \"1975-05\") / 100 | num }} billion dollars a year, in 2017 money. In July 2005, only about {{ value(sav, \"2005-07\") * value(inc, \"2005-07\") / 100 | num }} billion. Just before the pandemic, about {{ value(sav, \"2019-12\") * value(inc, \"2019-12\") / 100 | num }} billion. Today, about {{ latest(sav) * latest(inc) / 100 | num }} billion. So the country now saves a little less in real dollars than it did half a century ago, on a far bigger income.",
+   "chart": {
+    "type": "bars",
+    "y_format": "num",
+    "title": "How much the country saves, after inflation",
+    "subtitle": "Personal saving, billions of 2017 dollars a year",
+    "bars": [
+     {
+      "label": "May 1975",
+      "value": "value(sav, \"1975-05\") * value(inc, \"1975-05\") / 100"
+     },
+     {
+      "label": "July 2005",
+      "value": "value(sav, \"2005-07\") * value(inc, \"2005-07\") / 100"
+     },
+     {
+      "label": "Dec 2019",
+      "value": "value(sav, \"2019-12\") * value(inc, \"2019-12\") / 100"
+     },
+     {
+      "label": "Today",
+      "value": "latest(sav) * latest(inc) / 100"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Why the slide? Economists point to a few things. Borrowing got much easier, with credit cards and home equity loans. Many families came to see their house and their retirement account as their savings, because when prices of homes and shares rise, people feel richer. But the official saving rate does not count those price gains at all. It only counts the part of each paycheck that is not spent. And for many households, the costs that are hardest to avoid, like rent, health care and childcare, have taken a bigger bite. None of these is a moral failing. They are changes in the way the economy works, and in how families plan for later life.",
+   "chart": {
+    "type": "card",
+    "title": "Feeling richer is not the same as saving",
+    "label": "WHY",
+    "photo": [
+     {
+      "query": "suburban houses street",
+      "after": 2012
+     },
+     {
+      "query": "house for sale sign",
+      "after": 2012
+     }
+    ],
+    "video": [
+     "suburban neighborhood",
+     "houses street aerial"
+    ]
+   }
+  },
+  {
+   "narration": "So, are Americans bad at saving? Measured as a share of pay, Americans save far less than in the 1970s: {{ latest(sav) | num }} percent today against {{ value(sav, \"1975-05\") | num }} percent in May 1975. But it was a slow slide over forty years, not a sudden failure. And on today's much bigger income, the country still saves almost as much in real dollars as it did then. The cushion is thinner relative to what we earn, not gone.",
+   "chart": {
+    "type": "card",
+    "title": "A smaller share of a bigger pie",
+    "label": "THE ANSWER",
+    "chapter": "The answer",
+    "photo": [
+     {
+      "query": "family kitchen table bills",
+      "after": 2012
+     },
+     {
+      "query": "calculator household budget",
+      "after": 2012
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Here is my take. I think the saving rate is less a measure of willpower than of how families expect to pay for the future: with a paycheck, with a house, or with a loan. A thin cushion is fine when jobs are plentiful and asset prices rise, and painful when either stops. What would change my mind is if the saving rate kept falling even as rents and health costs eased, because that would point to habits rather than pressure. Until then, I would read a low saving rate as a warning about how stretched many budgets are, not as proof that people stopped caring about tomorrow.",
+   "chart": {
+    "type": "card",
+    "title": "A thin cushion is a choice and a squeeze",
+    "label": "MY TAKE",
+    "chapter": "My take",
+    "photo": [
+     {
+      "query": "family walking park",
+      "after": 2012
+     },
+     {
+      "query": "commuters walking city street",
+      "after": 2012
+     }
+    ],
+    "video": [
+     "family walking park",
+     "people walking city"
+    ]
+   }
+  }
+ ],
+ "short": {
+  "title": "Americans saved a third of their pay for one month",
+  "scenes": [
+   8
+  ],
+  "style": "shock-number"
+ },
+ "shorts": [
+  {
+   "title": "Americans save a smaller share, but of a much bigger pie",
+   "scenes": [
+    11
+   ],
+   "style": "myth-buster"
+  },
+  {
+   "title": "The same paycheck, four very different savings",
+   "scenes": [
+    5
+   ],
+   "style": "you-question"
+  },
+  {
+   "title": "Sixty-five years of how much Americans save",
+   "scenes": [
+    6
+   ],
+   "style": "then-vs-now"
+  },
+  {
+   "title": "The slow slide in saving that started in the 1970s",
+   "scenes": [
+    9
+   ],
+   "style": "curiosity-gap"
+  }
+ ]
+}
