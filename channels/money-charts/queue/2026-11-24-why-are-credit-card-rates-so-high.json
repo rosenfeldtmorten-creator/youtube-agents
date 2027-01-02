@@ -1,0 +1,527 @@
+{
+ "slug": "why-are-credit-card-rates-so-high",
+ "title": "It's Not the Fed: Why Your Credit Card Rate Is So High",
+ "description": "On the ninth of December, the Federal Reserve raised its key rate again, right as Americans carried a record holiday season's card balances into the new year.\n\nWe count down three findings: what a card balance costs one household, how loosely card rates follow the Fed, and the gap that has roughly doubled in twenty-five years.",
+ "comment": "Do you pay your card off in full each month, or carry a balance? No judgement either way.",
+ "tags": [
+  "credit card interest",
+  "credit card debt",
+  "APR",
+  "federal reserve",
+  "interest rates",
+  "holiday debt",
+  "economics explained",
+  "economics in charts",
+  "data visualization",
+  "personal finance"
+ ],
+ "hashtags": [
+  "CreditCards",
+  "InterestRates",
+  "Economics",
+  "Debt"
+ ],
+ "thumbnail_text": "THE GAP DOUBLED",
+ "experiment": {
+  "title": "myth-buster",
+  "thumbnail": "text",
+  "story": "countdown"
+ },
+ "method": "Card rates are the Federal Reserve's average rate on credit card accounts assessed interest. The gap is that rate minus the federal funds rate. Interest on a balance uses the standard fixed-payment loan formula. The scatter fits a straight line through yearly averages since 1995.",
+ "references": [
+  {
+   "source": "ACA International",
+   "date": "2026-12-28",
+   "says": "The Fed raised its benchmark rate on Dec. 9 by a quarter point to a 4.00% to 4.25% range; Americans owed $1.29 trillion on credit cards at the end of September, $52 billion more than a year earlier (New York Fed)",
+   "url": "https://www.acainternational.org/news/fed-rate-hike-could-raise-the-cost-of-holiday-card-debt/"
+  },
+  {
+   "source": "WPXI",
+   "date": "2026-12-21",
+   "says": "Higher rates typically take one or two billing cycles before going into effect",
+   "url": "https://www.wpxi.com/news/local/holiday-debt-could-cost-americans-more-credit-card-interest-rates-rise/YA5Q5SV3LVBZZBC7OBKRKZYVEE/"
+  },
+  {
+   "source": "WJR",
+   "date": "2026-12-18",
+   "says": "Holiday shopping could push more Americans deeper into credit card debt (WalletHub)",
+   "url": "https://www.wjr.com/2026/12/18/holiday-shopping-could-push-more-americans-deeper-into-credit-card-debt/"
+  },
+  {
+   "source": "Consumer Financial Protection Bureau",
+   "date": "2024-02-22",
+   "says": "Credit card interest rate margins over the prime rate reached an all-time high",
+   "url": "https://www.consumerfinance.gov/about-us/blog/credit-card-interest-rate-margins-at-all-time-high/"
+  }
+ ],
+ "data": {
+  "card": {
+   "source": "fred",
+   "id": "TERMCBCCALLNS",
+   "label": "Credit card interest rate (%)",
+   "unit": "percent",
+   "short_source": "FRED (Federal Reserve G.19)"
+  },
+  "ff": {
+   "source": "fred",
+   "id": "FEDFUNDS",
+   "label": "Federal funds rate (%)",
+   "unit": "percent",
+   "short_source": "FRED (Federal Reserve)"
+  },
+  "fed_low": {
+   "source": "inline",
+   "points": [
+    [
+     "2026-12-09",
+     4.0
+    ]
+   ],
+   "label": "Fed target range, lower end (news)",
+   "unit": "percent",
+   "short_source": "Federal Reserve via ACA International",
+   "citation": "ACA International (28 Dec 2026): The quarter-point increase moved the federal funds target range from 4.00% to 4.25%."
+  },
+  "fed_high": {
+   "source": "inline",
+   "points": [
+    [
+     "2026-12-09",
+     4.25
+    ]
+   ],
+   "label": "Fed target range, upper end (news)",
+   "unit": "percent",
+   "short_source": "Federal Reserve via ACA International",
+   "citation": "ACA International (28 Dec 2026): The quarter-point increase moved the federal funds target range from 4.00% to 4.25%."
+  },
+  "balances": {
+   "source": "inline",
+   "points": [
+    [
+     "2026-09-30",
+     1.29
+    ]
+   ],
+   "label": "US credit card balances, trillions of dollars (news)",
+   "unit": "dollars",
+   "short_source": "New York Fed via ACA International",
+   "citation": "ACA International (28 Dec 2026), citing the New York Fed: Americans owed $1.29 trillion on credit cards at the end of September, $52 billion more than a year earlier."
+  },
+  "balances_up": {
+   "source": "inline",
+   "points": [
+    [
+     "2026-09-30",
+     52
+    ]
+   ],
+   "label": "Rise in card balances over a year, billions of dollars (news)",
+   "unit": "dollars",
+   "short_source": "New York Fed via ACA International",
+   "citation": "ACA International (28 Dec 2026), citing the New York Fed: $52 billion more than a year earlier."
+  }
+ },
+ "claims": [
+  {
+   "says": "The Fed's rate is lower than in 2000",
+   "check": "latest(ff) < value(ff, \"2000-08\")"
+  },
+  {
+   "says": "Card rates are higher than in 2000",
+   "check": "latest(card) > value(card, \"2000-08\")"
+  },
+  {
+   "says": "The Fed raised rates (news)",
+   "check": "latest(fed_high) > latest(fed_low)"
+  },
+  {
+   "says": "Stretching to ten years costs more than the balance",
+   "check": "payment(5000, latest(card), 10) * 120 - 5000 > 5000"
+  },
+  {
+   "says": "Sat around fifteen percent for years",
+   "check": "14.5 < lowest(card, \"1995\", \"2000-12-31\") < highest(card, \"1995\", \"2000-12-31\") < 17"
+  },
+  {
+   "says": "The low came after the 2008 crisis",
+   "check": "2009 <= year_of_lowest(card, \"1994\", \"latest\") <= 2016"
+  },
+  {
+   "says": "Record high after 2022",
+   "check": "2023 <= year_of_highest(card, \"1994\", \"latest\") <= 2026"
+  },
+  {
+   "says": "It shot up from 2022",
+   "check": "highest(card, \"2023\", \"latest\") > value(card, \"2022-02\") + 5"
+  },
+  {
+   "says": "Barely come down since",
+   "check": "latest(card) > highest(card, \"1994\", \"latest\") - 1"
+  },
+  {
+   "says": "The Fed's rate did come down",
+   "check": "latest(ff) < highest(ff, \"2023\", \"latest\") - 1"
+  },
+  {
+   "says": "They move together loosely",
+   "check": "0.3 < correlation(ff, card, \"1995\", \"latest\") < 0.8"
+  },
+  {
+   "says": "Slope below one",
+   "check": "0 < slope(ff, card, \"1995\", \"latest\") < 1"
+  },
+  {
+   "says": "The gap has roughly doubled",
+   "check": "latest(card) - latest(ff) > 1.6 * (value(card, \"2000-08\") - value(ff, \"2000-08\"))"
+  },
+  {
+   "says": "The gap grew over time",
+   "check": "latest(card) - latest(ff) > value(card, \"2019-11\") - value(ff, \"2019-11\")"
+  },
+  {
+   "says": "Pre-pandemic gap above 2007",
+   "check": "value(card, \"2019-11\") - value(ff, \"2019-11\") > value(card, \"2007-08\") - value(ff, \"2007-08\")"
+  },
+  {
+   "says": "The Fed cut in 2024 and 2025",
+   "check": "value(ff, \"2025-12\") < highest(ff, \"2024\", \"2024-06-30\") - 0.5"
+  },
+  {
+   "says": "The margin piece is the biggest",
+   "check": "latest(card) - latest(ff) > latest(ff)"
+  },
+  {
+   "says": "Most of today's card rate is the gap",
+   "check": "latest(card) - latest(ff) > latest(ff)"
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "In the summer of 2000, the Federal Reserve's interest rate was {{ value(ff, \"2000-08\") | num }} percent, and the average credit card charged {{ value(card, \"2000-08\") | num }} percent. Today the Fed's rate is lower, {{ latest(ff) | num }} percent. But the average card charges {{ latest(card) | num }} percent. So if the Fed isn't behind it, who is? The answer is in the gap between those two lines.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "card",
+     "ff"
+    ],
+    "from": "1995-01",
+    "y_format": "num",
+    "labels": {
+     "card": "Credit card rate",
+     "ff": "Fed funds rate"
+    },
+    "title": "Credit card rates and the Fed's rate",
+    "subtitle": "Percent per year",
+    "annotations": [
+     {
+      "date": "2000-08",
+      "series": "ff",
+      "text": "Fed at 2000 high"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "On the ninth of December, the Federal Reserve raised its key rate by a quarter of a percentage point, to a range that starts at {{ latest(fed_low) | num }} percent. It was the second increase of the year. And it landed in the middle of the holiday shopping season, when Americans already owed about {{ latest(balances) | num }} trillion dollars on their cards, according to the New York Fed.",
+   "chart": {
+    "type": "headlines",
+    "chapter": "What just happened",
+    "headlines": [
+     {
+      "source": "ACA International",
+      "date": "2026-12-28",
+      "text": "Fed Rate Hike Could Raise the Cost of Holiday Card Debt"
+     },
+     {
+      "source": "WPXI",
+      "date": "2026-12-21",
+      "text": "Holiday debt could cost Americans more as credit card interest rates rise"
+     },
+     {
+      "source": "WJR",
+      "date": "2026-12-18",
+      "text": "Holiday Shopping Could Push More Americans Deeper Into Credit Card Debt"
+     }
+    ],
+    "photo": "credit cards wallet"
+   }
+  },
+  {
+   "narration": "That balance was about {{ latest(balances_up) | num }} billion dollars higher than a year earlier. Most card rates are variable, so when the Fed moves, card rates usually follow within a billing cycle or two. Anyone carrying a balance into the new year is about to pay a little more for it. And the Fed's own projections point to more increases in 2027. So it is a good moment to ask a simple question, and to check the answer against thirty years of data.",
+   "chart": {
+    "type": "card",
+    "title": "Borrowing just got dearer again",
+    "label": "WHAT JUST HAPPENED",
+    "photo": [
+     {
+      "query": "credit card payment terminal",
+      "after": 2015
+     },
+     {
+      "query": "paying with credit card shop",
+      "after": 2015
+     }
+    ],
+    "video": [
+     "credit card payment",
+     "paying with card"
+    ]
+   }
+  },
+  {
+   "narration": "Most people assume card rates are high because the Fed made them high. It is a natural guess. The Fed raises rates, the news says borrowing gets dearer, and the card bill goes up. But that is only part of the story. So today we count down three findings about what a card balance really costs, and why, saving the strangest for last. Along the way we will follow one family's balance, fit a simple model to see how closely card rates really track the Fed, and then split a year's interest into the part the Fed controls and the part it doesn't.",
+   "chart": {
+    "type": "card",
+    "title": "Why are credit card rates so high?",
+    "label": "CARDS, IN NUMBERS",
+    "chapter": "The question",
+    "photo": [
+     {
+      "query": "credit cards close up",
+      "after": 2012
+     },
+     {
+      "query": "stack of credit cards",
+      "after": 2012
+     }
+    ],
+    "video": [
+     "credit cards close up",
+     "credit card"
+    ]
+   }
+  },
+  {
+   "narration": "Finding number three: what a balance costs one household. Take a family, an example built from the data, that owes {{ 5000 | usd }} on a card and pays it off evenly over three years. At the low rate of 2014, the interest would come to about {{ payment(5000, lowest(card, \"1994\", \"latest\"), 3) * 36 - 5000 | usd }}. At today's rate, about {{ payment(5000, latest(card), 3) * 36 - 5000 | usd }}. And if the same family stretches it over ten years at today's rate, the interest climbs to about {{ payment(5000, latest(card), 10) * 120 - 5000 | usd }}. That is more than the balance itself. Same shopping, same debt. The only things that changed were the rate and the time.",
+   "chart": {
+    "type": "bars",
+    "y_format": "usd",
+    "title": "Interest on the same card balance",
+    "subtitle": "Total interest on five thousand dollars, paid off in equal monthly amounts",
+    "chapter": "Finding three",
+    "bars": [
+     {
+      "label": "3 years, 2014 rate",
+      "value": "payment(5000, lowest(card, \"1994\", \"latest\"), 3) * 36 - 5000"
+     },
+     {
+      "label": "3 years, today",
+      "value": "payment(5000, latest(card), 3) * 36 - 5000"
+     },
+     {
+      "label": "10 years, today",
+      "value": "payment(5000, latest(card), 10) * 120 - 5000"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Here is the average card rate since the Federal Reserve started tracking it in 1994, for accounts that actually pay interest. For years it sat around fifteen percent. After the 2008 crisis it fell to a low of {{ lowest(card, \"1994\", \"latest\") | num }} percent in {{ year_of_lowest(card, \"1994\", \"latest\") | year }}. Then, starting in 2022, it shot up, to a record {{ highest(card, \"1994\", \"latest\") | num }} percent in {{ year_of_highest(card, \"1994\", \"latest\") | year }}. It has barely come down since. That is odd, because the Fed's rate did come down. In 2024 and 2025 the Fed cut rates several times, and the headlines said borrowing was getting cheaper. For credit cards, it hardly made a difference. Which brings us to finding number two.",
+   "chart": {
+    "type": "line",
+    "series": [
+     "card"
+    ],
+    "from": "1994-11",
+    "y_format": "num",
+    "title": "Thirty years of credit card rates",
+    "subtitle": "Average rate on card accounts charged interest, percent per year",
+    "chapter": "Thirty years",
+    "annotations": [
+     {
+      "date": "2014-08",
+      "text": "2014 low"
+     },
+     {
+      "date": "2024-08",
+      "text": "Record high"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "A card rate is really two numbers added together: a benchmark, which moves with the Fed, and a margin, which the card company sets. The benchmark is in the fine print of every card agreement, and so is the margin.",
+   "chart": {
+    "type": "photo",
+    "query": "credit card close up",
+    "caption": "Your rate: a benchmark plus the bank's margin",
+    "after": 2012,
+    "video": [
+     "credit card close up",
+     "swiping credit card"
+    ]
+   }
+  },
+  {
+   "narration": "Finding number two: the model. Each dot is one year since 1995, with the Fed's rate across the bottom and the average card rate up the side. They do move together, but loosely. On a scale where one hundred is a perfect match, the correlation is only {{ correlation(ff, card, \"1995\", \"latest\") * 100 | num }}. And the slope says that when the Fed's rate was one point higher, card rates were on average only about {{ slope(ff, card, \"1995\", \"latest\") | num }} of a point higher. Look at the top of the chart. The last few years sit far above the line. Card rates are higher than the Fed's rate alone would predict.",
+   "chart": {
+    "type": "scatter",
+    "x": "ff",
+    "y": "card",
+    "from": "1995",
+    "fit": "linear",
+    "x_format": "num",
+    "y_format": "num",
+    "x_label": "Fed funds rate, percent",
+    "y_label": "Credit card rate, percent",
+    "title": "The Fed's rate and card rates",
+    "subtitle": "Yearly averages since 1995, with a fitted straight line",
+    "chapter": "Finding two"
+   }
+  },
+  {
+   "narration": "And finding number one, the strangest. Subtract the Fed's rate from the card rate, and you get the gap that goes to the card company. In the summer of 2000, it was about {{ value(card, \"2000-08\") - value(ff, \"2000-08\") | num }} percentage points. In 2007, about {{ value(card, \"2007-08\") - value(ff, \"2007-08\") | num }}. Just before the pandemic, about {{ value(card, \"2019-11\") - value(ff, \"2019-11\") | num }}. Today, about {{ latest(card) - latest(ff) | num }}. The gap has roughly doubled in twenty-five years. That, not the Fed, is why your card rate is so high.",
+   "chart": {
+    "type": "bars",
+    "y_format": "pct",
+    "title": "The gap between card rates and the Fed's rate",
+    "subtitle": "Average card rate minus the federal funds rate",
+    "chapter": "Finding one",
+    "bars": [
+     {
+      "label": "Summer 2000",
+      "value": "(value(card, \"2000-08\") - value(ff, \"2000-08\")) / 100"
+     },
+     {
+      "label": "Summer 2007",
+      "value": "(value(card, \"2007-08\") - value(ff, \"2007-08\")) / 100"
+     },
+     {
+      "label": "Late 2019",
+      "value": "(value(card, \"2019-11\") - value(ff, \"2019-11\")) / 100"
+     },
+     {
+      "label": "Today",
+      "value": "(latest(card) - latest(ff)) / 100"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Why did the gap grow? Card companies say they face more losses from customers who don't pay, and the cost of rewards like cash back and air miles. A 2024 report from the Consumer Financial Protection Bureau found that the margin over the benchmark had reached an all-time high, and that higher expected losses did not explain all of it. There is also less pressure to compete on price than you might expect. Most people choose a card for its rewards or its sign-up bonus, not its interest rate, because most people expect to pay it off. Whatever the reason, the people who pay for the margin are the ones who carry a balance from month to month, not the ones who pay in full.",
+   "chart": {
+    "type": "card",
+    "title": "The margin is the bank's choice",
+    "label": "WHY THE GAP",
+    "photo": [
+     {
+      "query": "bank building downtown",
+      "after": 2012
+     },
+     {
+      "query": "bank office tower",
+      "after": 2012
+     }
+    ],
+    "video": [
+     "bank building",
+     "city skyscrapers"
+    ]
+   }
+  },
+  {
+   "narration": "Now put a price on each piece, for our family with {{ 5000 | usd }} on the card. The Fed's December increase of a quarter point adds about {{ 5000 * (latest(fed_high) - latest(fed_low)) / 100 | usd }} a year in interest. That is the part that made the headlines. The whole of the Fed's rate, all {{ latest(ff) | num }} percent of it, accounts for about {{ 5000 * latest(ff) / 100 | usd }} a year. And the card company's margin on top accounts for about {{ 5000 * (latest(card) - latest(ff)) / 100 | usd }} a year. The headline number is the smallest piece by far. The piece that rarely makes the news is the biggest one.",
+   "chart": {
+    "type": "bars",
+    "y_format": "usd",
+    "title": "Where a year's card interest comes from",
+    "subtitle": "Yearly interest on five thousand dollars, split into its parts",
+    "chapter": "Putting a price on it",
+    "bars": [
+     {
+      "label": "December Fed hike",
+      "value": "5000 * (latest(fed_high) - latest(fed_low)) / 100"
+     },
+     {
+      "label": "All of the Fed's rate",
+      "value": "5000 * latest(ff) / 100"
+     },
+     {
+      "label": "Card company margin",
+      "value": "5000 * (latest(card) - latest(ff)) / 100"
+     }
+    ]
+   }
+  },
+  {
+   "narration": "So why are credit card rates so high? The Fed's increases matter. Its latest move will add a little to every variable card rate. But most of today's card rate is not the Fed's. The gap between the card rate and the Fed's rate is about {{ latest(card) - latest(ff) | num }} percentage points, against about {{ value(card, \"2000-08\") - value(ff, \"2000-08\") | num }} in 2000. That extra margin is why carrying a balance today costs so much more than it did a generation ago, even with the Fed's rate lower.",
+   "chart": {
+    "type": "card",
+    "title": "Most of your rate is the margin, not the Fed",
+    "label": "THE ANSWER",
+    "chapter": "The answer",
+    "photo": [
+     {
+      "query": "family paying bills kitchen table",
+      "after": 2012
+     },
+     {
+      "query": "calculator household budget",
+      "after": 2012
+     }
+    ]
+   }
+  },
+  {
+   "narration": "Here is my take. A credit card is a fine way to pay, and an expensive way to borrow, and the gap between those two has never been wider. For households that carry a balance, the Fed's next move matters much less than the margin they already pay. What would change my mind is if the margin started to shrink back towards its old level as competition or rules changed. Until then, I would treat a card balance as the most expensive debt most families have, and the first one worth clearing when there is money to spare. That is not advice about your own card, just what the numbers say about the average one.",
+   "chart": {
+    "type": "card",
+    "title": "Cheap to pay with, dear to borrow on",
+    "label": "MY TAKE",
+    "chapter": "My take",
+    "photo": [
+     {
+      "query": "person shopping with card",
+      "after": 2015
+     },
+     {
+      "query": "shopping street people",
+      "after": 2015
+     }
+    ],
+    "video": [
+     "shopping street",
+     "people shopping"
+    ]
+   }
+  }
+ ],
+ "short": {
+  "title": "The Fed's hike is the smallest part of your card interest",
+  "scenes": [
+   11
+  ],
+  "style": "curiosity-gap"
+ },
+ "shorts": [
+  {
+   "title": "The gap between your card rate and the Fed's has nearly doubled",
+   "scenes": [
+    9
+   ],
+   "style": "shock-number"
+  },
+  {
+   "title": "The same card balance, three very different interest bills",
+   "scenes": [
+    5
+   ],
+   "style": "you-question"
+  },
+  {
+   "title": "Thirty years of credit card rates in one chart",
+   "scenes": [
+    6
+   ],
+   "style": "then-vs-now"
+  },
+  {
+   "title": "Card rates follow the Fed less than you think",
+   "scenes": [
+    8
+   ],
+   "style": "myth-buster"
+  }
+ ]
+}
